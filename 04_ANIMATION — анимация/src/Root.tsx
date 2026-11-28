@@ -116,6 +116,19 @@ const coverEp06: TikTokCoverProps = {
   avatar: 'guest',
   avatarEmotion: 'neutral',
 };
+// Обложка TikTok для серии 7 «Для Кости»: удивлённый Костя и надпись на конверте
+const coverEp07: TikTokCoverProps = {
+  episode: 7,
+  series: 'СКАТЕРТЬ',
+  sender: 'Конверт на дне банки',
+  message: ['Для Кости.', 'За честность про рыбу.'],
+  time: 'чаевые',
+  headline: 'ДЛЯ КОСТИ.',
+  caption: 'что сделает Костя? решаете вы',
+  emotion: 'surprised',
+  avatar: 'guest',
+  avatarEmotion: 'happy',
+};
 const avatarDefaults: AvatarProps = {
   emotion: 'smirk',
   texts: { channel: '@obshchepit_yama', tagline: 'выживи в общепите' },
@@ -224,6 +237,15 @@ export const RemotionRoot: React.FC = () => {
         id="TikTokCoverEp06"
         component={TikTokCover}
         defaultProps={coverEp06}
+        durationInFrames={1}
+        fps={VIDEO.fps}
+        width={COVER.width}
+        height={COVER.height}
+      />
+      <Composition
+        id="TikTokCoverEp07"
+        component={TikTokCover}
+        defaultProps={coverEp07}
         durationInFrames={1}
         fps={VIDEO.fps}
         width={COVER.width}
