@@ -23,6 +23,8 @@ import { EpisodeNaChay, EpisodeNaChayVertical } from './episodes/ep06c/Episode';
 import { EP06C_DURATION } from './episodes/ep06c/timeline';
 import { EpisodeDlyaKosti, EpisodeDlyaKostiVertical, episode07Defaults, type Episode07Props } from './episodes/ep07/Episode';
 import { createTimeline } from './episodes/ep07/timeline';
+import { EpisodeStarshij, EpisodeStarshijVertical } from './episodes/ep08/Episode';
+import { TIMELINE as TIMELINE_EP08 } from './episodes/ep08/timeline';
 
 // Серия 7: длина зависит от варианта сцены 2 (итог голосования серии 6)
 const episode07Metadata = ({ props }: { props: Episode07Props }) => ({ durationInFrames: createTimeline(props.variant).total });
@@ -128,6 +130,21 @@ const coverEp07: TikTokCoverProps = {
   emotion: 'surprised',
   avatar: 'guest',
   avatarEmotion: 'happy',
+};
+// Обложка TikTok для серии 8 «Старший»: кадр хука H1 — Бекс с нашивкой и цитата без слова «казино»
+const coverEp08: TikTokCoverProps = {
+  episode: 8,
+  series: 'СКАТЕРТЬ',
+  sender: 'Бекс, старший официант',
+  message: ['Это не проигрыш.', 'Это инвестиция в 🤬.'],
+  time: 'идея: qqebo',
+  headline: 'СТАРШИЙ.',
+  caption: 'что сделает Костя? решаете вы',
+  emotion: 'neutral',
+  hero: 'beks',
+  avatar: 'beks',
+  avatarEmotion: 'smirk',
+  starPatch: { x: 540, y: 1400, scale: 2 },
 };
 const avatarDefaults: AvatarProps = {
   emotion: 'smirk',
@@ -252,6 +269,15 @@ export const RemotionRoot: React.FC = () => {
         height={COVER.height}
       />
       <Composition
+        id="TikTokCoverEp08"
+        component={TikTokCover}
+        defaultProps={coverEp08}
+        durationInFrames={1}
+        fps={VIDEO.fps}
+        width={COVER.width}
+        height={COVER.height}
+      />
+      <Composition
         id="Episode01"
         component={Episode01}
         durationInFrames={EP01_DURATION}
@@ -296,7 +322,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EpisodeNaChayVertical" component={EpisodeNaChayVertical} durationInFrames={EP06C_DURATION} fps={VIDEO.fps} width={1080} height={1920} />
       <Composition id="EpisodeDlyaKosti" component={EpisodeDlyaKosti} defaultProps={episode07Defaults} calculateMetadata={episode07Metadata} durationInFrames={1350} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       <Composition id="EpisodeDlyaKostiVertical" component={EpisodeDlyaKostiVertical} defaultProps={episode07Defaults} calculateMetadata={episode07Metadata} durationInFrames={1350} fps={VIDEO.fps} width={1080} height={1920} />
-      <Composition id="Episode06" component={Episode06} durationInFrames={EP06_DURATION} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+      <Composition id="EpisodeStarshij" component={EpisodeStarshij} durationInFrames={TIMELINE_EP08.total} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+      <Composition id="EpisodeStarshijVertical" component={EpisodeStarshijVertical} durationInFrames={TIMELINE_EP08.total} fps={VIDEO.fps} width={1080} height={1920} />
+      <Composition id="Episode06" component={Episode06}durationInFrames={EP06_DURATION} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       <Composition id="Episode06Vertical" component={Episode06Vertical} durationInFrames={EP06_VERTICAL_DURATION} fps={VIDEO.fps} width={1080} height={1920} />
       <Composition
         id="EpisodePreview"

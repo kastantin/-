@@ -159,7 +159,7 @@ interface StageProps {
   focus?: number;
   spread?: number;
   front?: React.ReactNode;
-  mat?: { actor: number; size: number } | null;
+  mat?: { actor: number; size: number; dy?: number } | null;
   gray?: boolean;
 }
 
@@ -205,7 +205,7 @@ export function Stage6({ bg, actors, boilSeed = 1, vertical = false, focus = 540
       ))}
       {front && <HandDrawn seed={boilSeed}>{front}</HandDrawn>}
       {mat && matPos && (
-        <text x={matPos.x} y={matPos.y + mat.size * 0.35} textAnchor="middle" fontSize={mat.size}>
+        <text x={matPos.x} y={matPos.y + mat.size * 0.35 + (mat.dy ?? 0)} textAnchor="middle" fontSize={mat.size}>
           🤬
         </text>
       )}

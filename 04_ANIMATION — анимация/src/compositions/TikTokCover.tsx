@@ -5,6 +5,7 @@ import type { EmotionName } from '../characters/expressions';
 import { HandDrawn } from '../characters/HandDrawn';
 import { CHAR } from '../characters/palette';
 import { ACCENT } from '../layout/EpisodeFrame';
+import { StarPatch } from '../scenes/ep08/props';
 
 // Вертикальная обложка серии для TikTok, 1080×1920.
 // В сетке профиля TikTok показывает центр 3:4 (y ≈ 240…1680) — всё важное внутри
@@ -40,6 +41,8 @@ export type TikTokCoverProps = {
   crew?: ReadonlyArray<CrewMember>;
   // размер шрифта заголовка, если он длиннее обычного («ХОЛОДНАЯ ВОЙНА.»)
   headlineSize?: number;
+  // нашивка «Старший официант» на груди героя (серия 8), в координатах обложки
+  starPatch?: { x: number; y: number; scale: number };
 };
 
 export type CrewMember = { id: CharacterId; x: number; height: number; footY: number; emotion: EmotionName };
@@ -183,6 +186,7 @@ export function TikTokCover({
   avatarEmotion = 'tired',
   crew,
   headlineSize,
+  starPatch,
 }: TikTokCoverProps) {
   // у Гены высокий колпак — опускаем героя, чтобы колпак не упирался в пузырь
   const heroShift = hero === 'gena' ? 110 : 0;
@@ -217,6 +221,7 @@ export function TikTokCover({
       />
       </g>
       )}
+      {starPatch && <HandDrawn seed={4} strength={3}><StarPatch {...starPatch} /></HandDrawn>}
       <HandDrawn seed={4} strength={3}>
         {!crew && (
           <g transform={`translate(0 ${heroShift})`}>
