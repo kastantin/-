@@ -6,6 +6,7 @@ import { HandDrawn } from '../characters/HandDrawn';
 import { CHAR } from '../characters/palette';
 import { ACCENT } from '../layout/EpisodeFrame';
 import { StarPatch } from '../scenes/ep08/props';
+import { Foam, FoamCap, Plate, PlateStack } from '../scenes/ep09/props';
 
 // Вертикальная обложка серии для TikTok, 1080×1920.
 // В сетке профиля TikTok показывает центр 3:4 (y ≈ 240…1680) — всё важное внутри
@@ -43,7 +44,82 @@ export type TikTokCoverProps = {
   headlineSize?: number;
   // нашивка «Старший официант» на груди героя (серия 8), в координатах обложки
   starPatch?: { x: number; y: number; scale: number };
+  // мойка (серия 9): герой по пояс в пене, пена на голове, вокруг лавина тарелок и пузыри
+  sink?: boolean;
 };
+
+// Тарелки в воздухе: x, y, полуширина, угол
+const FLYING_PLATES: ReadonlyArray<readonly [number, number, number, number]> = [
+  [120, 800, 110, -32],
+  [970, 760, 100, 28],
+  [70, 1130, 95, 58],
+  [1000, 1180, 105, -52],
+  [210, 1330, 90, 18],
+  [880, 1330, 92, -20],
+];
+// Пузыри: x, y, радиус
+const BUBBLES: ReadonlyArray<readonly [number, number, number]> = [
+  [150, 940, 34],
+  [96, 1030, 22],
+  [930, 900, 40],
+  [990, 1000, 24],
+  [880, 1090, 28],
+  [190, 1220, 30],
+  [820, 1230, 22],
+  [330, 780, 18],
+  [760, 770, 20],
+];
+
+// Сцена мойки поверх героя: пена на голове, лавина тарелок, пузыри, шапка пены по пояс
+function SinkBack() {
+  return (
+    <g>
+      {FLYING_PLATES.map(([x, y, rx, a], i) => (
+        <Plate key={i} x={x} y={y} rx={rx} angle={a} />
+      ))}
+      {BUBBLES.map(([x, y, r]) => (
+        <g key={`${x}-${y}`}>
+          <circle cx={x} cy={y} r={r} fill="#cfe9f5" fillOpacity={0.55} stroke={INK} strokeWidth={4} />
+          <circle cx={x - r * 0.3} cy={y - r * 0.3} r={r * 0.25} fill="#ffffff" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+// Пузыри в нижней пене: x, y, радиус
+const BOTTOM_BUBBLES: ReadonlyArray<readonly [number, number, number]> = [
+  [90, 1740, 30],
+  [420, 1770, 26],
+  [760, 1745, 34],
+  [330, 1880, 38],
+  [520, 1790, 20],
+  [840, 1870, 28],
+  [1010, 1700, 24],
+  [60, 1870, 22],
+];
+
+function SinkFront() {
+  return (
+    <g>
+      <FoamCap x={HEAD.x} topY={HEAD.y - HEAD.r * 1.12} r={HEAD.r * 0.78} seed={3} />
+      {/* низ шире кадра, чтобы «рисованный» край не оставлял просветов у границы */}
+      <rect x={-60} y={1650} width={COVER.width + 120} height={COVER.height - 1650 + 80} fill="#f4fbff" />
+      <Foam x={540} y={1656} w={1260} seed={6} bumps={11} lift={1.2} />
+      {BOTTOM_BUBBLES.map(([x, y, r]) => (
+        <g key={`${x}-${y}`}>
+          <circle cx={x} cy={y} r={r} fill="#cfe9f5" fillOpacity={0.7} stroke={INK} strokeWidth={4} />
+          <circle cx={x - r * 0.3} cy={y - r * 0.3} r={r * 0.25} fill="#ffffff" />
+        </g>
+      ))}
+      <Plate x={190} y={1810} rx={120} angle={-14} />
+      <Plate x={620} y={1850} rx={110} angle={9} />
+      <g transform="translate(935 1840) scale(1.5)">
+        <PlateStack x={0} y={0} count={9} tilt={12} rx={60} />
+      </g>
+    </g>
+  );
+}
 
 export type CrewMember = { id: CharacterId; x: number; height: number; footY: number; emotion: EmotionName };
 
@@ -149,12 +225,12 @@ function PanicMarks({ drops: showDrops = true }: { drops?: boolean }) {
 }
 
 // Главная фраза серии крупно, с толстой тёмной обводкой
-function Headline({ text, size = HEADLINE_FONT_SIZE }: { text: string; size?: number }) {
+function Headline({ text, size = HEADLINE_FONT_SIZE, y = 1530 }: { text: string; size?: number; y?: number }) {
   return (
-    <g transform="rotate(-3 540 1500)">
+    <g transform={`rotate(-3 540 ${y - 30})`}>
       <text
         x={540}
-        y={1530}
+        y={y}
         textAnchor="middle"
         fontFamily={TITLE_FONT}
         fontSize={size}
@@ -187,6 +263,7 @@ export function TikTokCover({
   crew,
   headlineSize,
   starPatch,
+  sink,
 }: TikTokCoverProps) {
   // у Гены высокий колпак — опускаем героя, чтобы колпак не упирался в пузырь
   const heroShift = hero === 'gena' ? 110 : 0;
@@ -195,6 +272,7 @@ export function TikTokCover({
       <rect width={COVER.width} height={COVER.height} fill="#3a3640" />
       <PanicRays />
       <Halftone />
+      {sink && <HandDrawn seed={4} strength={3}><SinkBack /></HandDrawn>}
       {crew &&
         crew.map((member) => (
           <SceneCharacter
@@ -221,6 +299,7 @@ export function TikTokCover({
       />
       </g>
       )}
+      {sink && <HandDrawn seed={4} strength={3}><SinkFront /></HandDrawn>}
       {starPatch && <HandDrawn seed={4} strength={3}><StarPatch {...starPatch} /></HandDrawn>}
       <HandDrawn seed={4} strength={3}>
         {!crew && (
@@ -231,7 +310,8 @@ export function TikTokCover({
         <SeriesPlate series={series} episode={episode} />
         <ChatBubble sender={sender} message={message} time={time} avatar={avatar} avatarEmotion={avatarEmotion} />
       </HandDrawn>
-      <Headline text={headline} size={headlineSize} />
+      <Headline text={headline} size={headlineSize} y={sink ? 1568 : undefined} />
+      {sink && <rect x={50} y={1588} width={980} height={92} rx={46} fill={INK} transform="rotate(-3 540 1630)" />}
       <text
         x={540}
         y={1645}

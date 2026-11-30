@@ -223,16 +223,19 @@ export function VerticalFork({
   options = LAST.options,
   finalText = LAST.finalText,
   finalAt = LAST.finalAt,
+  transparent = false,
 }: {
   frame: number;
   options?: readonly ForkOption[];
   finalText?: string;
   finalAt?: number;
+  // без сплошной подложки: карточки лежат поверх кадра сцены (серия 9)
+  transparent?: boolean;
 }) {
   const { fps } = useVideoConfig();
   const final = spring({ frame: frame - finalAt, fps, config: { damping: 14 } });
   return (
-    <AbsoluteFill style={{ backgroundColor: '#2b2a2e', alignItems: 'center', paddingTop: 520, gap: 24 }}>
+    <AbsoluteFill style={{ backgroundColor: transparent ? 'transparent' : '#2b2a2e', alignItems: 'center', paddingTop: 520, gap: 24 }}>
       {options.map((o, i) => {
         const p = spring({ frame: frame - o.at, fps, config: { damping: 11 } });
         return (

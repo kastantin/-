@@ -25,6 +25,8 @@ import { EpisodeDlyaKosti, EpisodeDlyaKostiVertical, episode07Defaults, type Epi
 import { createTimeline } from './episodes/ep07/timeline';
 import { EpisodeStarshij, EpisodeStarshijVertical } from './episodes/ep08/Episode';
 import { TIMELINE as TIMELINE_EP08 } from './episodes/ep08/timeline';
+import { EpisodeVPene, EpisodeVPeneVertical } from './episodes/ep09/Episode';
+import { TIMELINE as TIMELINE_EP09 } from './episodes/ep09/timeline';
 
 // Серия 7: длина зависит от варианта сцены 2 (итог голосования серии 6)
 const episode07Metadata = ({ props }: { props: Episode07Props }) => ({ durationInFrames: createTimeline(props.variant).total });
@@ -145,6 +147,22 @@ const coverEp08: TikTokCoverProps = {
   avatar: 'beks',
   avatarEmotion: 'smirk',
   starPatch: { x: 540, y: 1400, scale: 2 },
+};
+// Обложка TikTok для серии 9 «В пене»: кадр хука H1 — Бекс с нашивкой и цитата про стажировку
+const coverEp09: TikTokCoverProps = {
+  episode: 9,
+  series: 'СКАТЕРТЬ',
+  sender: 'Бекс, старший официант',
+  message: ['Я старший.', 'Старший по тарелкам.'],
+  time: '',
+  headline: 'В ПЕНЕ.',
+  caption: 'что сделает Костя? решаете вы',
+  emotion: 'neutral',
+  hero: 'beks',
+  avatar: 'beks',
+  avatarEmotion: 'smirk',
+  starPatch: { x: 540, y: 1385, scale: 1.7 },
+  sink: true,
 };
 const avatarDefaults: AvatarProps = {
   emotion: 'smirk',
@@ -278,6 +296,15 @@ export const RemotionRoot: React.FC = () => {
         height={COVER.height}
       />
       <Composition
+        id="TikTokCoverEp09"
+        component={TikTokCover}
+        defaultProps={coverEp09}
+        durationInFrames={1}
+        fps={VIDEO.fps}
+        width={COVER.width}
+        height={COVER.height}
+      />
+      <Composition
         id="Episode01"
         component={Episode01}
         durationInFrames={EP01_DURATION}
@@ -324,6 +351,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EpisodeDlyaKostiVertical" component={EpisodeDlyaKostiVertical} defaultProps={episode07Defaults} calculateMetadata={episode07Metadata} durationInFrames={1350} fps={VIDEO.fps} width={1080} height={1920} />
       <Composition id="EpisodeStarshij" component={EpisodeStarshij} durationInFrames={TIMELINE_EP08.total} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       <Composition id="EpisodeStarshijVertical" component={EpisodeStarshijVertical} durationInFrames={TIMELINE_EP08.total} fps={VIDEO.fps} width={1080} height={1920} />
+      <Composition id="EpisodeVPene" component={EpisodeVPene} durationInFrames={TIMELINE_EP09.total} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+      <Composition id="EpisodeVPeneVertical" component={EpisodeVPeneVertical} durationInFrames={TIMELINE_EP09.total} fps={VIDEO.fps} width={1080} height={1920} />
       <Composition id="Episode06" component={Episode06}durationInFrames={EP06_DURATION} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       <Composition id="Episode06Vertical" component={Episode06Vertical} durationInFrames={EP06_VERTICAL_DURATION} fps={VIDEO.fps} width={1080} height={1920} />
       <Composition
